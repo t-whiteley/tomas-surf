@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tomas Whiteley for Palantir</title>
+<meta name="description" content="I solve problems. Your Ontology is the tool. Tomas Whiteley, applying for Deployment Strategist at Palantir, London.">
+<meta property="og:title" content="Tomas Whiteley for Palantir">
+<meta property="og:description" content="I solve problems. Your Ontology is the tool.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111418'/%3E%3Cpath d='M9 10h14v3h-5.5v10h-3V13H9z' fill='%23fff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('live')</script>
+<style>
+/* Tokens: Palantir Blueprint greys, blue (data), indigo (logic), green (action). */
+:root {
+  --bg: #F6F7F9;
+  --ink: #111418;
+  --body: #404854;
+  --mute: #5F6B7C;
+  --hair: #D3D8DE;
+  --grey: #8F99A8;
+  --blue: #2D72D2;
+  --bar: 56px;
+  --gutter: clamp(20px, 6vw, 96px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 4;
+  height: var(--bar); padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.bar a { text-decoration: none; font-size: 14px; }
+.bar .who { font-weight: 500; font-size: 15px; letter-spacing: -0.01em; }
+.bar nav { display: flex; gap: 28px; }
+.bar nav a { color: var(--grey); transition: color .2s; }
+.bar nav a:hover, .bar nav a.on { color: var(--ink); }
+
+#scene, #labels, .fade { position: fixed; inset: 0; width: 100%; height: 100%; }
+#scene { z-index: 0; display: block; }
+#labels { z-index: 1; pointer-events: none; overflow: hidden; }
+.fade {
+  z-index: 2; pointer-events: none; --text: calc(var(--gutter) + min(440px, 38vw));
+  background:
+    linear-gradient(180deg, var(--bg) 0, var(--bg) 44px, rgba(246,247,249,0) 104px),
+    linear-gradient(90deg, var(--bg) 0, var(--bg) var(--text), rgba(246,247,249,0) calc(var(--text) + 36px));
+}
+html:not(.live) :is(#scene, #labels, .fade) { display: none; }
+
+.pill {
+  position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .25s; white-space: nowrap; will-change: transform, opacity;
+  font-size: 12px; line-height: 1; font-weight: 500; color: #fff;
+  padding: 5px 10px; border-radius: 999px; box-shadow: 0 0 0 2px var(--bg);
+}
+.pill.obj { background: var(--blue); }
+.pill.link { background: var(--grey); font-size: 11px; padding: 4px 8px; }
+
+/* One step is one viewport of scroll. A step with data-span="2" holds its card for two. */
+.step { height: 100vh; height: 100svh; }
+.step[data-span="2"] { height: 200vh; height: 200svh; }
+main { padding-bottom: 15svh; }
+.panel { width: min(440px, 38vw); }
+.panel.wide { width: min(700px, 50vw); }
+.live .panel {
+  position: fixed; z-index: 3; left: var(--gutter); top: clamp(120px, 27vh, 300px);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s .3s;
+}
+.live .step.active .panel {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .45s ease .1s, transform .6s cubic-bezier(.2,.7,.2,1) .1s, visibility 0s;
+}
+
+h1, h2 { text-wrap: balance; font-weight: 500; }
+h1 span { display: block; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.3vw, 60px); line-height: 1.04; letter-spacing: -0.035em; }
+h1 + p { margin-top: 22px; font-size: clamp(16px, 1.3vw, 18px); color: var(--body); display: flex; align-items: center; gap: 12px; }
+.me { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; }
+h2 { font-size: clamp(23px, 2.2vw, 31px); line-height: 1.12; letter-spacing: -0.022em; }
+
+/* The standard card: a logo and a name, then rows of field and value. */
+.name { display: flex; align-items: center; gap: 14px; }
+.logo { width: 44px; height: 44px; flex: none; padding: 7px; object-fit: contain; background: #fff; border: 1px solid var(--hair); border-radius: 8px; }
+.logo.full { padding: 0; }
+.mini .logo { width: 30px; height: 30px; padding: 4px; border-radius: 6px; }
+.mini .logo.full { padding: 0; }
+.mini .name { gap: 10px; }
+.rows { margin-top: 22px; }
+.rows + .rows { margin-top: 0; }
+.rows > div { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; padding: 10px 0; border-top: 1px solid var(--hair); }
+.rows dt { font-size: 13px; line-height: 22px; color: var(--mute); }
+.rows dd { grid-column: 2; font-size: 15.5px; line-height: 22px; }
+.live .late { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+.live .more .late { max-height: 340px; opacity: 1; transition-delay: 0s, .12s; }
+
+.mini { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hair); }
+h2 + .mini { margin-top: 22px; }
+.mini h3 { font-size: 15.5px; line-height: 22px; font-weight: 500; }
+.mini .rows { margin-top: 6px; }
+.mini .rows > div { padding: 1px 0; border: 0; }
+
+.go {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 15.5px;
+  padding: 13px 18px; border-radius: 4px; transition: background .2s;
+}
+.go:hover { background: var(--blue); }
+.links { margin-top: 22px; }
+.links a { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); text-decoration: none; font-size: 15.5px; }
+.links a:hover { color: var(--blue); }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Without JavaScript or WebGL the page is a plain document. */
+html:not(.live) .bar { position: static; }
+html:not(.live) .step { height: auto; padding: 40px var(--gutter); }
+html:not(.live) .panel { width: min(560px, 100%); }
+
+@media (max-width: 900px) { /* stacked: scene on top, text in a sheet at the bottom */
+  .bar nav a:not(:last-child) { display: none; }
+  .fade { background: linear-gradient(180deg, var(--bg) 0, var(--bg) 44px, rgba(246,247,249,0) 96px); }
+  .live .panel, .live .panel.wide {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto;
+    padding: 20px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--hair);
+  }
+  .panel > * { max-width: 620px; }
+  h1 + p { margin-top: 14px; }
+  .me { width: 36px; height: 36px; }
+  .logo { width: 36px; height: 36px; padding: 5px; }
+  .name { gap: 10px; }
+  .rows { margin-top: 14px; }
+  .rows > div { padding: 7px 0; }
+  .mini, h2 + .mini { margin-top: 10px; padding-top: 8px; }
+  .go { margin-top: 16px; }
+  .links { margin-top: 14px; }
+  .links a { padding: 8px 0; }
+}
+@media (max-width: 520px) {
+  .pill { font-size: 11px; padding: 4px 8px; }
+  .pill.link { font-size: 10px; padding: 3px 7px; }
+  .rows > div { grid-template-columns: 84px 1fr; }
+  .rows dd, .mini h3, .links a { font-size: 14.5px; }
+  .rows dt, .rows dd { line-height: 20px; }
+  .rows > div { padding: 6px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .live .panel, .live .late { transition: opacity .2s; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="who" href="#palantir">Tomas Whiteley</a>
+  <nav>
+    <a href="#pmi">PMI</a>
+    <a href="#revolut">Revolut</a>
+    <a href="#formative">Formative</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div class="fade" aria-hidden="true"></div>
+
+<main>
+  <section class="step active" id="palantir">
+    <div class="panel wide">
+      <h1><span>I solve problems.</span> <span>Your Ontology is the tool.</span></h1>
+      <p><img class="me" src="me.jpg" alt="Tomas Whiteley"><span>Tomas Whiteley. Applying for Deployment Strategist at Palantir, London.</span></p>
+    </div>
+  </section>
+
+  <section class="step" id="pmi" data-nav="pmi" data-span="2">
+    <div class="panel">
+      <div class="name"><img class="logo" src="logos/pmi.svg" alt=""><h2>Philip Morris International</h2></div>
+      <dl class="rows">
+        <div><dt>Ticker</dt><dd>NYSE: PM</dd></div>
+        <div><dt>Market cap</dt><dd>$300B</dd></div>
+        <div><dt>Sector</dt><dd>Consumer staples, tobacco and nicotine</dd></div>
+      </dl>
+      <dl class="rows late">
+        <div><dt>Role</dt><dd>AI lead, corporate strategy</dd></div>
+        <div><dt>Initiative</dt><dd>Competitive intelligence, built on your Ontology</dd></div>
+        <div><dt>Results</dt><dd>Replaced the research work of 5 people</dd><dd>#1 priority AI use case at PMI</dd><dd>7 developers and 1 consultant now build it</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="step" id="revolut" data-nav="revolut" data-span="2">
+    <div class="panel">
+      <div class="name"><img class="logo" src="logos/revolut.svg" alt=""><h2>Revolut Global Hire</h2></div>
+      <dl class="rows">
+        <div><dt>Stage</dt><dd>Venture inside Revolut, 30 people</dd></div>
+        <div><dt>ARR</dt><dd>$1–2M</dd></div>
+        <div><dt>Sector</dt><dd>B2B SaaS, Employer of Record</dd></div>
+      </dl>
+      <dl class="rows late">
+        <div><dt>Role</dt><dd>Strategy &amp; Operations Manager</dd></div>
+        <div><dt>Initiatives</dt><dd>Sales pipeline, churn playbook, year-end offer</dd></div>
+        <div><dt>Results</dt><dd>Win rate up 30%</dd><dd>Net revenue retention at 115%</dd><dd>$120k ARR from one offer</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="step" id="formative" data-nav="formative">
+    <div class="panel">
+      <h2>Formative experiences</h2>
+      <div class="mini">
+        <div class="name"><img class="logo full" src="logos/uclr.jpg" alt=""><h3>UCL Rocket</h3></div>
+        <dl class="rows">
+          <div><dt>Sector</dt><dd>Rocket science</dd></div>
+          <div><dt>Role</dt><dd>Team lead, 35 people</dd></div>
+          <div><dt>Result</dt><dd>1st of 50+ UK universities</dd></div>
+        </dl>
+      </div>
+      <div class="mini">
+        <div class="name"><img class="logo" src="logos/almatech.svg" alt=""><h3>Almatech</h3></div>
+        <dl class="rows">
+          <div><dt>Sector</dt><dd>Aerospace, supplier to Airbus, Thales and ESA</dd></div>
+          <div><dt>Role</dt><dd>Technology &amp; AI strategy intern</dd></div>
+          <div><dt>Result</dt><dd>Research time cut by about 50%</dd></div>
+        </dl>
+      </div>
+      <div class="mini">
+        <div class="name"><img class="logo" src="logos/ucsb.png" alt=""><h3>UCSB New Venture Competition</h3></div>
+        <dl class="rows">
+          <div><dt>Sector</dt><dd>Startup competition, California</dd></div>
+          <div><dt>Role</dt><dd>Cofounder, music-tech startup</dd></div>
+          <div><dt>Result</dt><dd>Final-stage qualifier</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="contact" data-nav="contact">
+    <div class="panel">
+      <h2>Let’s talk.</h2>
+      <a class="go" href="https://calendar.app.google/tNPQLDNwF7zFPNtx5" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        Book 15 minutes
+      </a>
+      <ul class="links">
+        <li><a href="Tomas-Whiteley-CV.pdf">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          CV</a></li>
+        <li><a href="https://www.linkedin.com/in/tomas-whiteley2004" target="_blank" rel="noopener">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn</a></li>
+        <li><a href="mailto:tomas.whiteley2004@gmail.com">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          tomas.whiteley2004@gmail.com</a></li>
+        <li><a href="tel:+34610107956">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +34 610 10 79 56</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="scene.js" onerror="document.documentElement.classList.remove('live')"></script>
+</body>
+</html>
