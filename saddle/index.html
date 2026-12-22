@@ -16,12 +16,14 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <style>
 :root{--green:#10211B;--tan:#E0A468;--cream:#F3E9DA;--gut:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto minmax(220px,1fr) auto;background:var(--green);color:var(--cream);font:400 17px/1.4 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip;background:var(--green);color:var(--cream);font:400 17px/1.4 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,summary{font:inherit;color:inherit}
+.hero{min-height:min(88svh,1000px);display:grid;grid-template-rows:auto minmax(220px,1fr) auto}
 header,footer{display:flex;justify-content:space-between;gap:24px;padding:28px var(--gut)}
 header{font-weight:500}
 h1,p{margin:0;font:inherit}
@@ -35,15 +37,132 @@ a:hover{color:var(--cream)}
 a:focus-visible{outline:2px solid var(--tan);outline-offset:4px}
 @media (min-width:700px){header,footer{padding-inline:40px}}
 @media (max-width:560px){footer{flex-direction:column;align-items:flex-start;gap:16px}}
+
+/* the app window: leans back while it scrolls in, flat once it is centred */
+.show{height:170svh;overflow-x:clip}
+.pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:0 16px;perspective:1300px;perspective-origin:50% 20%}
+.app{--ink:#10211B;--mut:#5C6963;--line:#E3E8E4;--side:#EEF2EF;--mark:#FBE3C6;container-type:inline-size;width:min(1120px,100%);height:min(700px,calc(100svh - 48px));border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);font-size:14px;line-height:1.45;color-scheme:light;transform-origin:50% 0;will-change:transform;box-shadow:0 0 0 1px rgba(243,233,218,.16),0 50px 120px -20px rgba(0,0,0,.65)}
+.app button{border:0;background:none;text-align:left;cursor:pointer;padding:0}
+.app :focus-visible{outline:2px solid #B8702B;outline-offset:2px}
+.app a{color:inherit}
+.app svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.in{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
+.side{background:var(--side);padding:16px 10px;display:flex;flex-direction:column;gap:2px;min-height:0;overflow:auto}
+.org{display:flex;align-items:center;gap:10px;padding:0 8px 16px;font-weight:600}
+.org img{width:26px;height:26px;border-radius:7px}
+.app .nav{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:9px;white-space:nowrap}
+.nav:hover{background:rgba(16,33,27,.05)}
+.nav[aria-current]{background:#fff;box-shadow:0 1px 2px rgba(16,33,27,.12);font-weight:500}
+.nav i{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px;font-weight:400}
+.nav.new i{background:var(--mark);color:var(--ink);border-radius:6px;padding:1px 6px}
+.nav span{overflow:hidden;text-overflow:ellipsis}
+.lab{padding:20px 10px 6px;color:var(--mut);font-size:12px}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;overflow:auto;padding:40px 32px}
+.wrap{max-width:620px;margin:0 auto}
+.app h2,.app h3{margin:0;font-weight:600;letter-spacing:-.015em}
+.app h2{font-size:26px;line-height:1.2}
+.app h3{font-size:14px;letter-spacing:0}
+.mut{color:var(--mut)}
+.app .say{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 12px 12px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #D3DBD6,0 8px 24px -10px rgba(16,33,27,.22);font-size:16px;transition:box-shadow .2s}
+.say:hover{box-shadow:0 0 0 1px var(--ink),0 10px 28px -10px rgba(16,33,27,.3)}
+.say span{flex:1;min-width:0}
+.say b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s}
+.say:hover b{transform:translateY(-2px)}
+.say:disabled{cursor:default;color:var(--mut);box-shadow:0 0 0 1px var(--line)}
+.say:disabled b{background:#C9D2CC;transform:none}
+.home{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.home h2{font-size:32px;text-align:center}
+.app .pick{display:flex;align-items:center;gap:12px;width:100%;padding:14px 4px;border-top:1px solid var(--line)}
+.pick:last-child{border-bottom:1px solid var(--line)}
+.pick svg:last-child{margin-left:auto;color:var(--mut);transition:transform .2s}
+.pick:hover svg:last-child{transform:translateX(3px)}
+.pick svg:first-child{color:var(--mut)}
+.thread{display:flex;flex-direction:column;gap:16px;font-size:15px}
+.thread>*{animation:in .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.thread p{margin:0}
+.me{align-self:flex-end;max-width:85%;padding:9px 16px;border-radius:18px;background:var(--side)}
+.step{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin-bottom:-8px}
+.step+p{margin-top:8px!important}
+.step.run::after{content:"";width:12px;height:12px;border-radius:50%;border:1.6px solid #C9D2CC;border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:4px 18px;font-size:14px}
+.card div{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.card div:first-child{border:0}
+.card div>:first-child{flex:1}
+.card b{font-weight:600}
+.card .late{width:92px;text-align:right;color:var(--mut)}
+.bars{display:flex!important;align-items:flex-end;gap:12px!important;height:176px}
+.bars span{flex:1!important;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%;text-align:center;font-size:12px;color:var(--mut)}
+.bars u{display:block;flex:none;border-radius:6px 6px 2px 2px;background:#C9D6CE}
+.bars span:last-child{color:var(--ink);font-weight:600}
+.bars span:last-child u{background:var(--ink)}
+.learn{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--mark)}
+.learn div{flex:1}
+.app .learn button{text-decoration:underline;text-underline-offset:3px;font-weight:500;white-space:nowrap}
+.dock{padding:0 32px 24px}
+.rows{margin-top:24px}
+.row{border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row>summary,.row>label{display:flex;align-items:center;gap:14px;padding:14px 8px;cursor:pointer;list-style:none}
+.row>summary::-webkit-details-marker{display:none}
+.row img{width:22px;height:22px;object-fit:contain;flex:none}
+.row div{flex:1;min-width:0}
+.row p{margin:2px 0 0;color:var(--mut)}
+.row ol{margin:0;padding:0 8px 16px 52px;display:grid;gap:6px}
+.row summary>svg:last-child{color:var(--mut);transition:transform .2s}
+.row[open] summary>svg:last-child{transform:rotate(90deg)}
+.row li::marker{font-variant-numeric:normal}
+.fresh{background:var(--mark)}
+.app input[type=checkbox]{appearance:none;flex:none;margin:0;width:36px;height:22px;border-radius:11px;background:#C9D2CC;position:relative;cursor:pointer;transition:background .2s}
+.app input[type=checkbox]::after{content:"";position:absolute;inset:3px auto auto 3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.app input:checked{background:var(--ink)}
+.app input:checked::after{transform:translateX(14px)}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow:auto;scrollbar-width:none}
+.app .tabs button{padding:7px 12px;border-radius:9px;color:var(--mut);white-space:nowrap}
+.app .tabs button[aria-pressed=true]{background:var(--side);color:var(--ink);font-weight:500}
+.fact{display:flex;gap:16px;padding:14px 8px;border-top:1px solid var(--line)}
+.fact:last-child{border-bottom:1px solid var(--line)}
+.fact span:first-child{flex:1}
+.fact .mut{font-size:12px;line-height:20px;white-space:nowrap}
+@container (max-width:720px){
+  .in{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .side{order:2;flex-direction:row;justify-content:space-around;padding:8px;overflow:visible}
+  .org,.lab,.sess{display:none!important}
+  .app .nav{width:auto;height:48px;flex-direction:column;justify-content:center;gap:2px;padding:0 6px;font-size:11px;position:relative}
+  .nav i{display:none}
+  .nav.new i{display:block;position:absolute;top:2px;right:8px;width:8px;height:8px;padding:0;border-radius:50%;background:#D98A3D;font-size:0}
+  .view{padding:28px 18px}
+  .home h2{font-size:26px}
+  .dock{padding:0 14px 14px}
+  .learn{flex-wrap:wrap;gap:4px 12px}
+  .learn div{flex-basis:calc(100% - 30px)}
+  .app .learn button{margin-left:30px}
+}
+.end{position:relative;display:grid;place-items:center;padding:40px var(--gut) 120px;font-size:clamp(22px,3vw,34px)}
+@media (prefers-reduced-motion:reduce){.app *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<section class="hero">
 <header><h1>Saddle</h1><p>January 2027</p></header>
 <div class="stage"><canvas aria-hidden="true"></canvas></div>
 <footer>
   <p>AI for everyone at your company who doesn’t code.</p>
   <a href="mailto:tomas.whiteley2004@gmail.com?subject=Saddle">Tell me when it’s out</a>
 </footer>
+</section>
+
+<section class="show"><div class="pin">
+  <div class="app" role="region" aria-label="Saddle demo"><div class="in">
+    <nav class="side" aria-label="Demo"></nav>
+    <div class="main"></div>
+  </div></div>
+</div></section>
+<p class="end"><a href="mailto:tomas.whiteley2004@gmail.com?subject=Saddle">Tell me when it’s out</a></p>
+
+<script src="app.js"></script>
 <script>
 // a saddle surface (z = x² − y²) on a disc, drawn as a wire mesh, turning slowly
 const c = document.querySelector('canvas'), g = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
@@ -72,10 +191,19 @@ function draw(t) {
   }
   line(u => pt(Math.cos(u * 2 * Math.PI), Math.sin(u * 2 * Math.PI)), 160);
 }
-const loop = t => { draw(t); if (!still.matches) requestAnimationFrame(loop); };
+const loop = t => { if (scrollY < innerHeight) draw(t); if (!still.matches) requestAnimationFrame(loop); };
 still.addEventListener('change', () => requestAnimationFrame(loop));
 addEventListener('resize', () => still.matches && draw(0));
 requestAnimationFrame(loop);
+
+// scroll tilt: 0 = window just coming in, 1 = centred and flat
+const app = document.querySelector('.app'), show = document.querySelector('.show');
+function lean() {
+  const vh = innerHeight, p = still.matches ? 1 : Math.min(1, Math.max(0, 1 - show.getBoundingClientRect().top / (vh * .88))), k = (1 - p) ** 1.3;
+  app.style.transform = p === 1 ? 'none' : `rotateX(${52 * k}deg) scale(${1 - .14 * k})`;
+  app.style.pointerEvents = p > .9 ? '' : 'none';   // so the page scroll is never caught by the window midway
+}
+addEventListener('scroll', lean, { passive: true }); addEventListener('resize', lean); still.addEventListener('change', lean); lean();
 </script>
 </body>
 </html>
